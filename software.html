@@ -399,7 +399,9 @@
       }
     }
 
-    // DOWNLOAD PROTECTION + DOWNLOAD LOG
+    // DOWNLOADS: open to every visitor, no account required.
+    // Signed-in users still get their download logged; anonymous visitors are
+    // never redirected to login and never written to download_logs.
     async function handleDownload(event, downloadUrl, softwareId) {
       if (event) event.preventDefault();
 
@@ -409,56 +411,34 @@
         return;
       }
 
-      try {
-        const { data, error } = await supabaseClient.auth.getSession();
-        if (error) throw error;
-        const session = data && data.session;
+      if (softwareId) {
+        try {
+          const { data } = await supabaseClient.auth.getSession();
+          const session = data && data.session;
 
-        if (!session) {
-          localStorage.setItem("pendingDownload", safeUrl);
-          window.location.href = "login.html";
-          return;
-        }
+          if (session) {
+            const { error: logError } = await supabaseClient
+              .from("download_logs")
+              .insert({ software_id: softwareId, user_id: session.user.id });
 
-        // Save download history when the item belongs to the Supabase software table.
-        if (softwareId) {
-          const { error: logError } = await supabaseClient
-            .from("download_logs")
-            .insert({ software_id: softwareId, user_id: session.user.id });
-
-          if (logError) {
-            // Do not block the download if logging fails; keep a diagnostic in the console.
-            console.error("Download log error:", logError.message);
+            if (logError) {
+              // Do not block the download if logging fails; keep a diagnostic in the console.
+              console.error("Download log error:", logError.message);
+            }
           }
+        } catch (error) {
+          console.error("Download log/session error:", error);
         }
-
-        window.location.assign(safeUrl);
-      } catch (error) {
-        console.error("Download/session error:", error);
-        window.alert("Could not verify your login. Please try again.");
       }
+
+      window.location.assign(safeUrl);
     }
 
-    // Resume a download requested before the user logged in.
-    async function resumePendingDownload() {
-      const pendingDownload = localStorage.getItem("pendingDownload");
-      if (!pendingDownload) return;
-
-      try {
-        const { data, error } = await supabaseClient.auth.getSession();
-        if (error) throw error;
-        if (!data || !data.session) return;
-
-        localStorage.removeItem("pendingDownload");
-        const safeUrl = safeHttpUrl(pendingDownload);
-        if (safeUrl) {
-          window.location.assign(safeUrl);
-        } else {
-          console.warn("Ignored an invalid pending download URL.");
-        }
-      } catch (error) {
-        console.error("Could not resume pending download:", error);
-      }
+    // Drop the legacy "download after login" flag left by older versions.
+    try {
+      localStorage.removeItem("pendingDownload");
+    } catch (_error) {
+      /* localStorage can be unavailable in private modes. */
     }
 
     document.querySelectorAll(".static-download").forEach((link) => {
@@ -636,7 +616,6 @@
     });
 
     loadSoftware();
-    resumePendingDownload();
   </script>
   <script src="assets/js/services-promo.js"></script>
   <script src="assets/js/bionex-chat.js" defer></script>

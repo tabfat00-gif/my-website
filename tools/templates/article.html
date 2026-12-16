@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}" dir="{{DIR}}">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{{TITLE}} | Bexo</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bexo">
+  <meta property="og:title" content="{{TITLE}} | Bexo">
+  <meta property="og:description" content="{{META_DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:image:alt" content="{{TITLE}}">
+  <meta property="article:published_time" content="{{PUBLISHED_ISO}}">
+  <meta property="article:modified_time" content="{{UPDATED_ISO}}">
+  <meta property="article:section" content="{{CATEGORY}}">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}} | Bexo">
+  <meta name="twitter:description" content="{{META_DESCRIPTION}}">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
+
+  <meta name="author" content="Bexo">
+  <link rel="icon" href="{{BASE}}/assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="{{BASE}}/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{BASE}}/assets/css/animate.css">
+  <link rel="stylesheet" href="{{BASE}}/assets/css/lineicons.css">
+  <link rel="stylesheet" href="{{BASE}}/assets/css/ud-styles.css">
+
+  <style>
+    .static-article-section { padding: 54px 0 80px; background: #fff; }
+    .static-breadcrumb { padding: 0 0 18px; }
+    .static-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: #667085; }
+    .static-breadcrumb li + li::before { content: "/"; margin-right: 8px; color: #98a2b3; }
+    .static-breadcrumb a { color: #475467; text-decoration: none; }
+    .static-breadcrumb a:hover { color: #155eef; }
+    .static-article-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -1px; color: #101828; margin: 0 0 14px; }
+    .static-article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 24px; color: #667085; font-size: 14px; }
+    .static-article-meta a { color: #155eef; font-weight: 600; text-decoration: none; }
+    .static-article-image { display: block; width: 100%; max-height: 520px; object-fit: cover; border-radius: 12px; margin: 0 0 28px; background: #eef4ff; }
+    .static-article-lead { font-size: 19px; line-height: 1.7; color: #475467; margin-bottom: 26px; }
+    .static-article-body { font-size: 17px; line-height: 1.9; color: #263247; overflow-wrap: anywhere; }
+    .static-article-body p { margin: 0 0 1.25rem; }
+    .static-article-body a { color: #155eef; }
+    .static-related { margin-top: 56px; padding-top: 30px; border-top: 1px solid #e4e7ec; }
+    .static-related h2 { font-size: 26px; margin-bottom: 22px; color: #101828; }
+    .static-related-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e4e7ec; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgba(15, 23, 42, .05); }
+    .static-related-card img { display: block; width: 100%; height: 150px; object-fit: cover; background: #eef4ff; }
+    .static-related-body { padding: 16px; }
+    .static-related-category { display: inline-block; margin-bottom: 7px; color: #155eef; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .static-related-body h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.4; }
+    .static-related-body h3 a { color: #101828; text-decoration: none; }
+    .static-related-body h3 a:hover { color: #155eef; }
+    .static-card-description { margin: 0 0 10px; color: #475467; font-size: 14px; line-height: 1.55; }
+    .static-card-date { margin: 0 0 12px; color: #98a2b3; font-size: 12px; }
+    .static-article-back { margin-top: 34px; }
+    [dir="rtl"] .static-article-body, [dir="rtl"] .static-article-lead,
+    [dir="rtl"] .static-article-title { text-align: right; }
+    [dir="rtl"] .static-breadcrumb ol { justify-content: flex-start; }
+    @media (max-width: 575px) {
+      .static-article-section { padding: 34px 0 60px; }
+      .static-related-card img { height: 180px; }
+    }
+  </style>
+
+  <script type="application/ld+json">{{JSON_LD}}</script>
+</head>
+<body>
+{{GENERATED_COMMENT}}
+
+<header class="ud-header">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <nav class="navbar navbar-expand-lg">
+          <a class="navbar-brand" href="{{BASE}}/index.html">
+            <span style="font-size:26px;font-weight:700;color:#fff;">Bexo</span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarContent" aria-controls="navbarContent"
+            aria-expanded="false" aria-label="Toggle navigation">
+            <span class="toggler-icon"></span>
+            <span class="toggler-icon"></span>
+            <span class="toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item"><a href="{{BASE}}/index.html">Home</a></li>
+              <li class="nav-item"><a href="{{BASE}}/about.html">About</a></li>
+              <li class="nav-item"><a href="{{BASE}}/blog.html">Articles</a></li>
+              <li class="nav-item"><a href="{{BASE}}/software.html">Software</a></li>
+              <li class="nav-item"><a href="{{BASE}}/videos.html">Videos</a></li>
+              <li class="nav-item"><a href="{{BASE}}/pricing.html">Categories</a></li>
+              <li class="nav-item"><a href="{{BASE}}/contact.html">Contact</a></li>
+            </ul>
+
+            <div class="navbar-btn d-flex align-items-center gap-2">
+              <a class="ud-main-btn ud-white-btn" href="{{BASE}}/login.html">Login</a>
+              <a class="ud-main-btn ud-white-btn" href="{{BASE}}/signup.html">Sign Up</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="ud-page-banner">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          {{BREADCRUMB}}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="static-article-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <article>
+            <h1 class="static-article-title">{{TITLE}}</h1>
+
+            <div class="static-article-meta">
+              <a href="{{CATEGORY_URL}}">{{CATEGORY}}</a>
+              <span aria-hidden="true">•</span>
+              <time datetime="{{PUBLISHED_ISO}}">{{PUBLISHED_HUMAN}}</time>
+            </div>
+
+            <img class="static-article-image" src="{{IMAGE_URL}}" alt="{{TITLE}}"
+              loading="eager" decoding="async">
+
+            {{DESCRIPTION_BLOCK}}
+
+            <div class="static-article-body">
+              {{CONTENT_HTML}}
+            </div>
+          </article>
+
+          {{RELATED_SECTION}}
+
+          <div class="static-article-back">
+            <a href="{{BASE}}/blog.html" class="ud-main-btn">← Back to Articles</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ud-footer">
+  <div class="ud-footer-widgets">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-5 col-lg-5 col-md-6">
+          <div class="ud-widget">
+            <a href="{{BASE}}/index.html" class="ud-footer-logo">
+              <span style="font-size:26px;font-weight:700;color:#fff;">Bexo</span>
+            </a>
+            <p class="ud-widget-desc">Discover useful information, learn new things and explore interesting ideas with Bexo.</p>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6">
+          <div class="ud-widget">
+            <h5 class="ud-widget-title">Explore</h5>
+            <ul class="ud-widget-links">
+              <li><a href="{{BASE}}/index.html">Home</a></li>
+              <li><a href="{{BASE}}/about.html">About</a></li>
+              <li><a href="{{BASE}}/blog.html">Articles</a></li>
+              <li><a href="{{BASE}}/software.html">Software</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6">
+          <div class="ud-widget">
+            <h5 class="ud-widget-title">More</h5>
+            <ul class="ud-widget-links">
+              <li><a href="{{BASE}}/videos.html">Videos</a></li>
+              <li><a href="{{BASE}}/pricing.html">Categories</a></li>
+              <li><a href="{{BASE}}/contact.html">Contact</a></li>
+              <li><a href="{{BASE}}/privacy-policy.html">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-3 col-md-8 col-sm-10">
+          <div class="ud-widget">
+            <h5 class="ud-widget-title">Bexo</h5>
+            <p class="ud-widget-desc">Discover • Learn • Explore</p>
+            <p class="ud-widget-desc">Useful information, interesting ideas and topics worth discovering.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ud-footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8">
+          <ul class="ud-footer-bottom-left">
+            <li><a href="{{BASE}}/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="{{BASE}}/contact.html">Support</a></li>
+            <li><a href="{{BASE}}/blog.html">Articles</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <p class="ud-footer-bottom-right">© {{YEAR}} Bexo. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="back-to-top" aria-label="Back to top">
+  <i class="lni lni-chevron-up"></i>
+</a>
+
+<script src="{{BASE}}/assets/js/bootstrap.bundle.min.js"></script>
+<script src="{{BASE}}/assets/js/wow.min.js"></script>
+<script src="{{BASE}}/assets/js/main.js"></script>
+</body>
+</html>

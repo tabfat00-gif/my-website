@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated at build time by tools/generate_articles.py from published Supabase rows. Do not edit. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{URLS}}
+</urlset>

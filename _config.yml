@@ -9,6 +9,8 @@
 # underscore or a dot, so .github/ is ignored by default. It is listed anyway so
 # the intent is explicit and survives any future change of engine.
 exclude:
+  - tools/
+  - AGENTS.md
   - supabase/
   - .github/
   - README.md

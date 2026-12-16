@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Articles | Bexo</title>
+  <meta name="description" content="Browse all published Bexo articles about technology, cybersecurity, software and useful guides.">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bexo">
+  <meta property="og:title" content="Articles | Bexo">
+  <meta property="og:description" content="Browse all published Bexo articles about technology, cybersecurity, software and useful guides.">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Articles | Bexo">
+  <meta name="twitter:description" content="Browse all published Bexo articles about technology, cybersecurity, software and useful guides.">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
+
+  <link rel="icon" href="{{BASE}}/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{BASE}}/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{BASE}}/assets/css/animate.css">
+  <link rel="stylesheet" href="{{BASE}}/assets/css/lineicons.css">
+  <link rel="stylesheet" href="{{BASE}}/assets/css/ud-styles.css">
+
+  <style>
+    .static-archive-section { padding: 54px 0 80px; background: #fff; }
+    .static-archive-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -1px; color: #101828; margin: 0 0 12px; }
+    .static-archive-lead { max-width: 720px; margin: 0 0 34px; color: #475467; font-size: 17px; line-height: 1.7; }
+    .static-related-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e4e7ec; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgba(15, 23, 42, .05); }
+    .static-related-card img { display: block; width: 100%; height: 170px; object-fit: cover; background: #eef4ff; }
+    .static-related-body { display: flex; flex: 1; flex-direction: column; padding: 16px; }
+    .static-related-category { display: inline-block; margin-bottom: 7px; color: #155eef; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .static-card-title { margin: 0 0 8px; font-size: 18px; line-height: 1.4; }
+    .static-card-title a { color: #101828; text-decoration: none; }
+    .static-card-title a:hover { color: #155eef; }
+    .static-card-description { margin: 0 0 10px; color: #475467; font-size: 14px; line-height: 1.55; }
+    .static-card-date { margin: 0 0 14px; color: #98a2b3; font-size: 12px; }
+    .static-related-body .ud-main-btn { margin-top: auto; align-self: flex-start; }
+    @media (max-width: 575px) {
+      .static-archive-section { padding: 34px 0 60px; }
+      .static-related-card img { height: 190px; }
+    }
+  </style>
+</head>
+<body>
+<!-- Generated from Supabase published articles; source of truth is Supabase. Do not edit. -->
+
+<header class="ud-header">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12">
+        <nav class="navbar navbar-expand-lg">
+          <a class="navbar-brand" href="{{BASE}}/index.html">
+            <span style="font-size:26px;font-weight:700;color:#fff;">Bexo</span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarContent" aria-controls="navbarContent"
+            aria-expanded="false" aria-label="Toggle navigation">
+            <span class="toggler-icon"></span>
+            <span class="toggler-icon"></span>
+            <span class="toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item"><a href="{{BASE}}/index.html">Home</a></li>
+              <li class="nav-item"><a href="{{BASE}}/about.html">About</a></li>
+              <li class="nav-item"><a href="{{BASE}}/blog.html">Articles</a></li>
+              <li class="nav-item"><a href="{{BASE}}/software.html">Software</a></li>
+              <li class="nav-item"><a href="{{BASE}}/videos.html">Videos</a></li>
+              <li class="nav-item"><a href="{{BASE}}/pricing.html">Categories</a></li>
+              <li class="nav-item"><a href="{{BASE}}/contact.html">Contact</a></li>
+            </ul>
+
+            <div class="navbar-btn d-flex align-items-center gap-2">
+              <a class="ud-main-btn ud-white-btn" href="{{BASE}}/login.html">Login</a>
+              <a class="ud-main-btn ud-white-btn" href="{{BASE}}/signup.html">Sign Up</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="ud-page-banner">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="ud-banner-content">
+            <h1>Bexo Articles</h1>
+            <p>Technology, cybersecurity, software and useful guides.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="static-archive-section">
+    <div class="container">
+      <p class="static-archive-lead">{{ARTICLE_COUNT}} published article(s), generated from the Bexo content database.</p>
+      <div class="row g-4">
+        {{ARTICLE_CARDS}}
+      </div>
+      <div class="mt-5">
+        <a href="{{BASE}}/blog.html" class="ud-main-btn">← Back to Articles</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ud-footer">
+  <div class="ud-footer-widgets">
+    <div class="container">
+      <div class="row">
+        <div class="col-xl-5 col-lg-5 col-md-6">
+          <div class="ud-widget">
+            <a href="{{BASE}}/index.html" class="ud-footer-logo">
+              <span style="font-size:26px;font-weight:700;color:#fff;">Bexo</span>
+            </a>
+            <p class="ud-widget-desc">Discover useful information, learn new things and explore interesting ideas with Bexo.</p>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6">
+          <div class="ud-widget">
+            <h5 class="ud-widget-title">Explore</h5>
+            <ul class="ud-widget-links">
+              <li><a href="{{BASE}}/index.html">Home</a></li>
+              <li><a href="{{BASE}}/about.html">About</a></li>
+              <li><a href="{{BASE}}/blog.html">Articles</a></li>
+              <li><a href="{{BASE}}/software.html">Software</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-xl-2 col-lg-2 col-md-6 col-sm-6">
+          <div class="ud-widget">
+            <h5 class="ud-widget-title">More</h5>
+            <ul class="ud-widget-links">
+              <li><a href="{{BASE}}/videos.html">Videos</a></li>
+              <li><a href="{{BASE}}/pricing.html">Categories</a></li>
+              <li><a href="{{BASE}}/contact.html">Contact</a></li>
+              <li><a href="{{BASE}}/privacy-policy.html">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-3 col-md-8 col-sm-10">
+          <div class="ud-widget">
+            <h5 class="ud-widget-title">Bexo</h5>
+            <p class="ud-widget-desc">Discover • Learn • Explore</p>
+            <p class="ud-widget-desc">Useful information, interesting ideas and topics worth discovering.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ud-footer-bottom">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8">
+          <ul class="ud-footer-bottom-left">
+            <li><a href="{{BASE}}/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="{{BASE}}/contact.html">Support</a></li>
+            <li><a href="{{BASE}}/blog.html">Articles</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <p class="ud-footer-bottom-right">© {{YEAR}} Bexo. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="back-to-top" aria-label="Back to top">
+  <i class="lni lni-chevron-up"></i>
+</a>
+
+<script src="{{BASE}}/assets/js/bootstrap.bundle.min.js"></script>
+<script src="{{BASE}}/assets/js/wow.min.js"></script>
+<script src="{{BASE}}/assets/js/main.js"></script>
+</body>
+</html>
