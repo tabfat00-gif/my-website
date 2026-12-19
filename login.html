@@ -105,10 +105,11 @@ loginForm.addEventListener("submit",async function(event){
   loginButton.disabled=true;
   loginButton.textContent="Logging in...";
   try{
-    const {error}=await supabaseClient.auth.signInWithPassword(
-      {email:email,password:password},
-      {captchaToken:captchaToken}
-    );
+    const {error}=await supabaseClient.auth.signInWithPassword({
+      email:email,
+      password:password,
+      options:{captchaToken:captchaToken}
+    });
     if(error){
       showLoginMessage(error.message,"#d32f2f");
       captchaToken=null;
@@ -152,7 +153,6 @@ forgotPassword.addEventListener("click",async function(event){
   }
 });
 
-// Keep the existing Google OAuth flow unchanged.
 const googleButton=document.querySelector(".ud-socials-connect .google");
 googleButton.addEventListener("click",async function(event){
   event.preventDefault();
