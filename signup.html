@@ -20,6 +20,13 @@
         margin-bottom: 15px;
         font-size: 14px;
       }
+
+      #turnstile-container {
+        display: flex;
+        justify-content: center;
+        margin: 16px 0;
+        min-height: 65px;
+      }
     </style>
   </head>
 
@@ -137,6 +144,7 @@
                   />
                 </div>
 
+                <div id="turnstile-container"></div>
                 <div id="signup-message" role="status" aria-live="polite"></div>
 
                 <div class="ud-form-group">
@@ -241,6 +249,7 @@
     <script>
       const SUPABASE_URL = "https://ulxreyrjtavflppahqlp.supabase.co";
       const SUPABASE_KEY = "sb_publishable_L3HbgtTkYCPZmCnuEABRxw_t7qWHBAE";
+      const TURNSTILE_SITE_KEY = "0x4AAAAAAG3Eh8LHOAQyZDa5";
 
       const supabaseClient = window.supabase.createClient(
         SUPABASE_URL,
@@ -254,26 +263,60 @@
       const signupButton = document.getElementById("signup-button");
       const signupMessage = document.getElementById("signup-message");
 
+      let captchaToken = null;
+      let turnstileWidgetId = null;
+
+      function showSignupMessage(message, color) {
+        signupMessage.textContent = message;
+        signupMessage.style.color = color;
+      }
+
+      window.onTurnstileLoad = function () {
+        const container = document.getElementById("turnstile-container");
+
+        if (!window.turnstile || !container || turnstileWidgetId !== null) {
+          return;
+        }
+
+        turnstileWidgetId = window.turnstile.render(container, {
+          sitekey: TURNSTILE_SITE_KEY,
+          callback: function (token) {
+            captchaToken = token;
+            showSignupMessage("", "");
+          },
+          "expired-callback": function () {
+            captchaToken = null;
+            showSignupMessage("Security check expired. Please complete it again.", "#d32f2f");
+          },
+          "error-callback": function () {
+            captchaToken = null;
+            showSignupMessage("Security check could not load. Refresh the page and try again.", "#d32f2f");
+          }
+        });
+      };
+
       signupForm.addEventListener("submit", async function (event) {
         event.preventDefault();
-        signupMessage.textContent = "";
-        signupMessage.style.color = "";
+        showSignupMessage("", "");
 
         const email = emailInput.value.trim();
         const password = passwordInput.value;
         const confirmPassword = confirmPasswordInput.value;
 
         if (password !== confirmPassword) {
-          signupMessage.style.color = "#d32f2f";
-          signupMessage.textContent = "Passwords do not match.";
+          showSignupMessage("Passwords do not match.", "#d32f2f");
           confirmPasswordInput.focus();
           return;
         }
 
         if (password.length < 6) {
-          signupMessage.style.color = "#d32f2f";
-          signupMessage.textContent = "Password must be at least 6 characters.";
+          showSignupMessage("Password must be at least 6 characters.", "#d32f2f");
           passwordInput.focus();
+          return;
+        }
+
+        if (!captchaToken) {
+          showSignupMessage("Please complete the security check first.", "#d32f2f");
           return;
         }
 
@@ -285,29 +328,46 @@
             email,
             password,
             options: {
-              emailRedirectTo: "https://tabfat00-gif.github.io/my-website/login.html"
+              emailRedirectTo: "https://tabfat00-gif.github.io/my-website/login.html",
+              captchaToken: captchaToken
             }
           });
 
           if (error) {
             console.error("Signup error:", error);
-            signupMessage.style.color = "#d32f2f";
-            signupMessage.textContent = error.message || "Could not create your account. Please try again.";
+            showSignupMessage(
+              error.message || "Could not create your account. Please try again.",
+              "#d32f2f"
+            );
             return;
           }
 
-          signupMessage.style.color = "#2e7d32";
-          signupMessage.textContent = "Account request submitted. Check your email for a confirmation link before logging in.";
+          showSignupMessage(
+            "Account request submitted. Check your email for a confirmation link before logging in.",
+            "#2e7d32"
+          );
           signupForm.reset();
+          captchaToken = null;
+
+          if (window.turnstile && turnstileWidgetId !== null) {
+            window.turnstile.reset(turnstileWidgetId);
+          }
         } catch (error) {
           console.error("Unexpected signup error:", error);
-          signupMessage.style.color = "#d32f2f";
-          signupMessage.textContent = "Could not connect to the signup service. Check your internet connection and try again.";
+          showSignupMessage(
+            "Could not connect to the signup service. Check your internet connection and try again.",
+            "#d32f2f"
+          );
         } finally {
           signupButton.disabled = false;
           signupButton.textContent = "Create Account";
         }
       });
     </script>
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit"
+      async
+      defer
+    ></script>
   </body>
 </html>
