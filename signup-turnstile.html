@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Bexo | Sign Up</title>
-    <meta name="robots" content="noindex, follow" />
 
     <link rel="shortcut icon" href="assets/images/favicon.svg" type="image/svg" />
     <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
@@ -19,6 +18,12 @@
         text-align: center;
         margin-bottom: 15px;
         font-size: 14px;
+      }
+      #turnstile-container {
+        display: flex;
+        justify-content: center;
+        margin: 18px 0;
+        min-height: 65px;
       }
     </style>
   </head>
@@ -55,7 +60,6 @@
                   <li class="nav-item"><a href="about.html">About</a></li>
                   <li class="nav-item"><a href="blog.html">Articles</a></li>
                   <li class="nav-item"><a href="software.html">Software</a></li>
-                  <li class="nav-item"><a href="videos.html">Videos</a></li>
                   <li class="nav-item"><a href="pricing.html">Categories</a></li>
                   <li class="nav-item"><a href="index.html#faq">FAQ</a></li>
                   <li class="nav-item"><a href="contact.html">Contact</a></li>
@@ -136,6 +140,8 @@
                     required
                   />
                 </div>
+
+                <div id="turnstile-container"></div>
 
                 <div id="signup-message" role="status" aria-live="polite"></div>
 
@@ -238,6 +244,7 @@
 
     <!-- ====== Supabase ====== -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script>
       const SUPABASE_URL = "https://ulxreyrjtavflppahqlp.supabase.co";
       const SUPABASE_KEY = "sb_publishable_L3HbgtTkYCPZmCnuEABRxw_t7qWHBAE";
@@ -253,6 +260,45 @@
       const confirmPasswordInput = document.getElementById("signup-password-confirm");
       const signupButton = document.getElementById("signup-button");
       const signupMessage = document.getElementById("signup-message");
+
+      // Cloudflare Turnstile: the Site Key is public and belongs in the page.
+      const TURNSTILE_SITE_KEY = "0x4AAAAAAG3Eh_IZt9TQSFLKQd8cucataa0";
+      let captchaToken = "";
+      let turnstileWidgetId = null;
+
+      function showCaptchaError(message) {
+        signupMessage.style.color = "#d32f2f";
+        signupMessage.textContent = message;
+      }
+
+      function renderTurnstile() {
+        if (!window.turnstile || turnstileWidgetId !== null) return;
+
+        turnstileWidgetId = window.turnstile.render("#turnstile-container", {
+          sitekey: TURNSTILE_SITE_KEY,
+          callback: function (token) {
+            captchaToken = token;
+            signupMessage.textContent = "";
+          },
+          "expired-callback": function () {
+            captchaToken = "";
+            showCaptchaError("Verification expired. Please complete the check again.");
+          },
+          "error-callback": function () {
+            captchaToken = "";
+            showCaptchaError("Verification could not load. Please refresh the page and try again.");
+          }
+        });
+      }
+
+      // The Turnstile script is loaded asynchronously.
+      window.addEventListener("load", renderTurnstile);
+      const turnstileWait = window.setInterval(function () {
+        if (window.turnstile) {
+          renderTurnstile();
+          window.clearInterval(turnstileWait);
+        }
+      }, 250);
 
       signupForm.addEventListener("submit", async function (event) {
         event.preventDefault();
@@ -277,6 +323,11 @@
           return;
         }
 
+        if (!captchaToken) {
+          showCaptchaError("Please complete the security verification first.");
+          return;
+        }
+
         signupButton.disabled = true;
         signupButton.textContent = "Creating account...";
 
@@ -285,7 +336,8 @@
             email,
             password,
             options: {
-              emailRedirectTo: "https://tabfat00-gif.github.io/my-website/login.html"
+              emailRedirectTo: "https://tabfat00-gif.github.io/my-website/login.html",
+              captchaToken: captchaToken
             }
           });
 
@@ -304,6 +356,11 @@
           signupMessage.style.color = "#d32f2f";
           signupMessage.textContent = "Could not connect to the signup service. Check your internet connection and try again.";
         } finally {
+          // Turnstile tokens are single-use; require a fresh check for the next attempt.
+          captchaToken = "";
+          if (window.turnstile && turnstileWidgetId !== null) {
+            window.turnstile.reset(turnstileWidgetId);
+          }
           signupButton.disabled = false;
           signupButton.textContent = "Create Account";
         }
